@@ -1,0 +1,15 @@
+{
+  "allow": [
+    { "type": "shell", "pattern": "^(ls|pwd|echo)\\b" },
+    { "type": "file_read", "path": "*.md" }
+  ],
+  "deny": [
+    { "type": "shell", "pattern": ".*" },
+    { "type": "network", "domain": "*" },
+    { "type": "file_write", "path": "*" },
+    { "type": "file_delete", "path": "*" },
+    { "type": "system", "pattern": "*" },
+    { "type": "power", "pattern": "*" }
+  ],
+  "require_approval": []
+}

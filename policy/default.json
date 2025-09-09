@@ -1,0 +1,32 @@
+{
+  "allow": [
+    { "type": "shell", "pattern": "^(ls|pwd|echo|cat|grep|find|which)\\b" },
+    { "type": "file_read", "path": "*.md" },
+    { "type": "file_read", "path": "*.txt" },
+    { "type": "file_read", "path": "*.json" },
+    { "type": "file_read", "path": "*.yml" },
+    { "type": "file_read", "path": "*.yaml" }
+  ],
+  "deny": [
+    { "type": "shell", "pattern": "rm -rf /" },
+    { "type": "shell", "pattern": ":(){ :|:& };:" },
+    { "type": "shell", "pattern": "sudo" },
+    { "type": "shell", "pattern": "su -" },
+    { "type": "network", "domain": "*.onion" },
+    { "type": "file_delete", "path": "/etc/*" },
+    { "type": "file_delete", "path": "/System/*" },
+    { "type": "file_write", "path": "/etc/*" },
+    { "type": "file_write", "path": "/System/*" }
+  ],
+  "require_approval": [
+    { "type": "file_write" },
+    { "type": "file_delete" },
+    { "type": "network" },
+    { "type": "system" },
+    { "type": "power" },
+    { "type": "shell", "pattern": "npm install" },
+    { "type": "shell", "pattern": "pip install" },
+    { "type": "shell", "pattern": "apt-get" },
+    { "type": "shell", "pattern": "brew" }
+  ]
+}

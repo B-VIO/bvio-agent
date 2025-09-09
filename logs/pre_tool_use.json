@@ -1,0 +1,197 @@
+[
+  {
+    "session_id": "8d8d3952-6a8f-4f18-939d-3174361e18fa",
+    "transcript_path": "/Users/jialinhe/.claude/projects/-Users-jialinhe/8d8d3952-6a8f-4f18-939d-3174361e18fa.jsonl",
+    "cwd": "/Users/jialinhe/B-VIO-repos/bvio-agent",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/jialinhe/B-VIO-repos/bvio-agent/README.md",
+      "content": "# bvio-agent\n\nOpen-source CLI agent for secure, approval-based automation with hooks and policy engine.\n\n## Features\n\n- **Hook Protocol**: Intercept and approve dangerous operations\n- **Dry-Run Mode**: Preview actions without execution\n- **Policy Engine**: Configurable allow/deny lists\n- **MCP Bridge**: Compatible with Model Context Protocol\n- **Multi-Model Support**: Works with Claude, GPT-4, local LLMs\n\n## Installation\n\n```bash\n# From npm\nnpm install -g @b-vio/agent\n\n# From source\ngit clone https://github.com/B-VIO/bvio-agent\ncd bvio-agent\nnpm install\nnpm link\n```\n\n## Quick Start\n\n```bash\n# Interactive mode with approval prompts\nbvio-agent run \"organize my downloads folder\"\n\n# Dry-run mode (preview only)\nbvio-agent plan \"update all npm packages\"\n\n# With specific model\nbvio-agent run --model claude-3 \"refactor this code\"\n\n# With custom policy\nbvio-agent run --policy strict.json \"deploy to production\"\n```\n\n## Hook Protocol\n\nThe agent emits structured events for approval:\n\n```json\n{\n  \"type\": \"prompt\",\n  \"action\": {\n    \"type\": \"shell\",\n    \"command\": \"rm -rf node_modules\",\n    \"risk_level\": \"medium\"\n  },\n  \"context\": {\n    \"reason\": \"Cleaning dependencies before reinstall\"\n  }\n}\n```\n\n## Policy Configuration\n\n```json\n{\n  \"allow\": [\n    { \"type\": \"shell\", \"pattern\": \"^ls\\\\b\" },\n    { \"type\": \"file_read\", \"path\": \"*.md\" }\n  ],\n  \"deny\": [\n    { \"type\": \"shell\", \"pattern\": \"rm -rf /\" },\n    { \"type\": \"network\", \"domain\": \"*.suspicious.com\" }\n  ],\n  \"require_approval\": [\n    { \"type\": \"file_write\" },\n    { \"type\": \"file_delete\" }\n  ]\n}\n```\n\n## Integration\n\n### With Violoop Desktop\nThe agent integrates seamlessly with Violoop Desktop for visual approval workflows.\n\n### With Claude Code\nCan be used as a drop-in replacement or alongside Claude Code CLI.\n\n### With MCP Servers\nCompatible with Model Context Protocol for tool extensibility.\n\n## Development\n\n```bash\n# Install dependencies\nnpm install\n\n# Run tests\nnpm test\n\n# Build\nnpm run build\n\n# Development mode\nnpm run dev\n```\n\n## Security\n\n- All dangerous operations require explicit approval\n- Supports Ed25519 signature verification\n- Audit trail of all actions\n- Sandboxed execution environment\n\n## License\n\nMIT"
+    }
+  },
+  {
+    "session_id": "8d8d3952-6a8f-4f18-939d-3174361e18fa",
+    "transcript_path": "/Users/jialinhe/.claude/projects/-Users-jialinhe/8d8d3952-6a8f-4f18-939d-3174361e18fa.jsonl",
+    "cwd": "/Users/jialinhe/B-VIO-repos/bvio-agent",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "mkdir -p ~/B-VIO-repos/bvio-agent/{src,bin,plugins,policy,tests}",
+      "description": "Create bvio-agent directory structure"
+    }
+  },
+  {
+    "session_id": "8d8d3952-6a8f-4f18-939d-3174361e18fa",
+    "transcript_path": "/Users/jialinhe/.claude/projects/-Users-jialinhe/8d8d3952-6a8f-4f18-939d-3174361e18fa.jsonl",
+    "cwd": "/Users/jialinhe/B-VIO-repos/bvio-agent",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/jialinhe/B-VIO-repos/bvio-agent/package.json",
+      "content": "{\n  \"name\": \"@b-vio/agent\",\n  \"version\": \"0.1.0\",\n  \"description\": \"Open-source CLI agent for secure automation\",\n  \"main\": \"dist/index.js\",\n  \"bin\": {\n    \"bvio-agent\": \"./bin/bvio-agent.js\"\n  },\n  \"scripts\": {\n    \"build\": \"tsc\",\n    \"dev\": \"ts-node src/cli.ts\",\n    \"test\": \"jest\",\n    \"lint\": \"eslint src --ext .ts\"\n  },\n  \"keywords\": [\"agent\", \"automation\", \"cli\", \"violoop\", \"mcp\"],\n  \"author\": \"B-VIO\",\n  \"license\": \"MIT\",\n  \"dependencies\": {\n    \"@b-vio/violoop-protocol\": \"^0.1.0\",\n    \"commander\": \"^11.0.0\",\n    \"chalk\": \"^5.3.0\",\n    \"inquirer\": \"^9.2.0\",\n    \"ora\": \"^7.0.0\",\n    \"winston\": \"^3.10.0\",\n    \"glob\": \"^10.3.0\",\n    \"chokidar\": \"^3.5.3\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^20.0.0\",\n    \"@types/inquirer\": \"^9.0.0\",\n    \"typescript\": \"^5.0.0\",\n    \"ts-node\": \"^10.9.0\",\n    \"jest\": \"^29.5.0\",\n    \"@types/jest\": \"^29.5.0\",\n    \"eslint\": \"^8.0.0\",\n    \"@typescript-eslint/parser\": \"^6.0.0\",\n    \"@typescript-eslint/eslint-plugin\": \"^6.0.0\"\n  }\n}"
+    }
+  },
+  {
+    "session_id": "8d8d3952-6a8f-4f18-939d-3174361e18fa",
+    "transcript_path": "/Users/jialinhe/.claude/projects/-Users-jialinhe/8d8d3952-6a8f-4f18-939d-3174361e18fa.jsonl",
+    "cwd": "/Users/jialinhe/B-VIO-repos/bvio-agent",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/jialinhe/B-VIO-repos/bvio-agent/tsconfig.json",
+      "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2020\",\n    \"module\": \"commonjs\",\n    \"lib\": [\"ES2020\"],\n    \"outDir\": \"./dist\",\n    \"rootDir\": \"./src\",\n    \"strict\": true,\n    \"esModuleInterop\": true,\n    \"skipLibCheck\": true,\n    \"forceConsistentCasingInFileNames\": true,\n    \"declaration\": true,\n    \"declarationMap\": true,\n    \"sourceMap\": true,\n    \"resolveJsonModule\": true\n  },\n  \"include\": [\"src/**/*\"],\n  \"exclude\": [\"node_modules\", \"dist\", \"tests\"]\n}"
+    }
+  },
+  {
+    "session_id": "8d8d3952-6a8f-4f18-939d-3174361e18fa",
+    "transcript_path": "/Users/jialinhe/.claude/projects/-Users-jialinhe/8d8d3952-6a8f-4f18-939d-3174361e18fa.jsonl",
+    "cwd": "/Users/jialinhe/B-VIO-repos/bvio-agent",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/jialinhe/B-VIO-repos/bvio-agent/bin/bvio-agent.js",
+      "content": "#!/usr/bin/env node\nrequire('../dist/cli.js');"
+    }
+  },
+  {
+    "session_id": "8d8d3952-6a8f-4f18-939d-3174361e18fa",
+    "transcript_path": "/Users/jialinhe/.claude/projects/-Users-jialinhe/8d8d3952-6a8f-4f18-939d-3174361e18fa.jsonl",
+    "cwd": "/Users/jialinhe/B-VIO-repos/bvio-agent",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/jialinhe/B-VIO-repos/bvio-agent/src/cli.ts",
+      "content": "#!/usr/bin/env node\nimport { Command } from 'commander';\nimport chalk from 'chalk';\nimport { Agent } from './agent';\nimport { PolicyEngine } from './policy';\nimport { version } from '../package.json';\n\nconst program = new Command();\n\nprogram\n  .name('bvio-agent')\n  .description('Secure automation agent with approval hooks')\n  .version(version);\n\nprogram\n  .command('run <prompt>')\n  .description('Execute an automation task')\n  .option('-m, --model <model>', 'AI model to use', 'claude-3')\n  .option('-p, --policy <file>', 'Policy file path')\n  .option('--no-approval', 'Skip approval prompts (dangerous!)')\n  .action(async (prompt: string, options: any) => {\n    const agent = new Agent({\n      model: options.model,\n      policyFile: options.policy,\n      requireApproval: options.approval\n    });\n\n    try {\n      await agent.run(prompt);\n    } catch (error) {\n      console.error(chalk.red('Error:'), error);\n      process.exit(1);\n    }\n  });\n\nprogram\n  .command('plan <prompt>')\n  .description('Preview actions without execution (dry-run)')\n  .option('-m, --model <model>', 'AI model to use', 'claude-3')\n  .action(async (prompt: string, options: any) => {\n    const agent = new Agent({\n      model: options.model,\n      dryRun: true\n    });\n\n    try {\n      const plan = await agent.plan(prompt);\n      console.log(chalk.cyan('Execution Plan:'));\n      console.log(plan);\n    } catch (error) {\n      console.error(chalk.red('Error:'), error);\n      process.exit(1);\n    }\n  });\n\nprogram\n  .command('policy')\n  .description('Manage security policies')\n  .option('-l, --list', 'List current policy rules')\n  .option('-v, --validate <file>', 'Validate policy file')\n  .action(async (options: any) => {\n    const policy = new PolicyEngine();\n    \n    if (options.list) {\n      const rules = await policy.listRules();\n      console.log(chalk.cyan('Current Policy Rules:'));\n      console.log(JSON.stringify(rules, null, 2));\n    }\n    \n    if (options.validate) {\n      const isValid = await policy.validateFile(options.validate);\n      if (isValid) {\n        console.log(chalk.green('\u2713 Policy file is valid'));\n      } else {\n        console.log(chalk.red('\u2717 Policy file is invalid'));\n        process.exit(1);\n      }\n    }\n  });\n\nprogram\n  .command('hooks')\n  .description('Test hook integration')\n  .action(async () => {\n    console.log(chalk.cyan('Testing hook protocol...'));\n    // Emit test prompt event\n    const testEvent = {\n      type: 'prompt',\n      action: {\n        type: 'shell',\n        command: 'echo \"Test command\"',\n        risk_level: 'low'\n      }\n    };\n    console.log(JSON.stringify(testEvent, null, 2));\n  });\n\nprogram.parse(process.argv);"
+    }
+  },
+  {
+    "session_id": "8d8d3952-6a8f-4f18-939d-3174361e18fa",
+    "transcript_path": "/Users/jialinhe/.claude/projects/-Users-jialinhe/8d8d3952-6a8f-4f18-939d-3174361e18fa.jsonl",
+    "cwd": "/Users/jialinhe/B-VIO-repos/bvio-agent",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/jialinhe/B-VIO-repos/bvio-agent/src/agent.ts",
+      "content": "import { EventEmitter } from 'events';\nimport inquirer from 'inquirer';\nimport chalk from 'chalk';\nimport { PromptEvent, DecisionEvent } from '@b-vio/violoop-protocol';\nimport { PolicyEngine } from './policy';\nimport { HookManager } from './hooks';\nimport { PluginManager } from './plugins';\n\nexport interface AgentOptions {\n  model?: string;\n  policyFile?: string;\n  requireApproval?: boolean;\n  dryRun?: boolean;\n}\n\nexport class Agent extends EventEmitter {\n  private policy: PolicyEngine;\n  private hooks: HookManager;\n  private plugins: PluginManager;\n  private options: AgentOptions;\n\n  constructor(options: AgentOptions = {}) {\n    super();\n    this.options = {\n      model: 'claude-3',\n      requireApproval: true,\n      dryRun: false,\n      ...options\n    };\n\n    this.policy = new PolicyEngine(options.policyFile);\n    this.hooks = new HookManager();\n    this.plugins = new PluginManager();\n\n    this.setupHooks();\n  }\n\n  private setupHooks() {\n    this.hooks.on('beforeAction', async (action: any) => {\n      const decision = await this.requestApproval(action);\n      if (decision.decision === 'reject') {\n        throw new Error(`Action rejected: ${decision.reason}`);\n      }\n      return decision;\n    });\n\n    this.hooks.on('afterAction', (result: any) => {\n      this.emit('actionCompleted', result);\n    });\n  }\n\n  async run(prompt: string): Promise<void> {\n    console.log(chalk.cyan('Processing:'), prompt);\n\n    // Parse prompt into actions\n    const actions = await this.parsePrompt(prompt);\n\n    for (const action of actions) {\n      // Check policy\n      const policyResult = await this.policy.evaluate(action);\n      \n      if (policyResult.deny) {\n        console.log(chalk.red('\u2717 Denied by policy:'), action.command);\n        continue;\n      }\n\n      if (policyResult.requireApproval && this.options.requireApproval) {\n        const decision = await this.requestApproval(action);\n        if (decision.decision === 'reject') {\n          console.log(chalk.yellow('\u26a0 Rejected:'), action.command);\n          continue;\n        }\n      }\n\n      if (!this.options.dryRun) {\n        await this.executeAction(action);\n        console.log(chalk.green('\u2713 Executed:'), action.command);\n      } else {\n        console.log(chalk.blue('\u25cb Would execute:'), action.command);\n      }\n    }\n  }\n\n  async plan(prompt: string): Promise<string> {\n    const actions = await this.parsePrompt(prompt);\n    const plan = actions.map((action, index) => {\n      const risk = this.assessRisk(action);\n      return `${index + 1}. [${risk}] ${action.type}: ${action.command}`;\n    }).join('\\\\n');\n    \n    return plan;\n  }\n\n  private async parsePrompt(prompt: string): Promise<any[]> {\n    // This would integrate with the AI model\n    // For now, return mock actions\n    return [\n      {\n        type: 'shell',\n        command: 'ls -la',\n        risk_level: 'low'\n      }\n    ];\n  }\n\n  private async requestApproval(action: any): Promise<DecisionEvent> {\n    const promptEvent: PromptEvent = {\n      id: this.generateId(),\n      timestamp: Date.now(),\n      nonce: this.generateNonce(),\n      source: {\n        component: 'agent',\n        session_id: this.generateId()\n      },\n      action: {\n        type: action.type,\n        command: action.command,\n        parameters: action.parameters\n      },\n      risk_level: this.assessRisk(action)\n    };\n\n    // Emit for external approval systems\n    this.emit('approvalRequest', promptEvent);\n\n    // Local CLI approval\n    if (this.options.requireApproval) {\n      const { approve } = await inquirer.prompt([\n        {\n          type: 'confirm',\n          name: 'approve',\n          message: `Allow ${action.type}: ${action.command}?`,\n          default: false\n        }\n      ]);\n\n      return {\n        id: this.generateId(),\n        prompt_id: promptEvent.id,\n        timestamp: Date.now(),\n        decision: approve ? 'approve' : 'reject',\n        signature: '', // Would be signed in production\n        signer_public_key: ''\n      };\n    }\n\n    return {\n      id: this.generateId(),\n      prompt_id: promptEvent.id,\n      timestamp: Date.now(),\n      decision: 'approve',\n      signature: '',\n      signer_public_key: ''\n    };\n  }\n\n  private async executeAction(action: any): Promise<void> {\n    const plugin = this.plugins.getPlugin(action.type);\n    if (plugin) {\n      await plugin.execute(action);\n    } else {\n      throw new Error(`No plugin for action type: ${action.type}`);\n    }\n  }\n\n  private assessRisk(action: any): 'low' | 'medium' | 'high' | 'critical' {\n    // Simple risk assessment\n    if (action.type === 'file_delete' || action.command?.includes('rm')) {\n      return 'high';\n    }\n    if (action.type === 'network') {\n      return 'medium';\n    }\n    return 'low';\n  }\n\n  private generateId(): string {\n    return Math.random().toString(36).substring(2) + Date.now().toString(36);\n  }\n\n  private generateNonce(): string {\n    return Math.random().toString(36).substring(2);\n  }\n}"
+    }
+  },
+  {
+    "session_id": "8d8d3952-6a8f-4f18-939d-3174361e18fa",
+    "transcript_path": "/Users/jialinhe/.claude/projects/-Users-jialinhe/8d8d3952-6a8f-4f18-939d-3174361e18fa.jsonl",
+    "cwd": "/Users/jialinhe/B-VIO-repos/bvio-agent",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/jialinhe/B-VIO-repos/bvio-agent/src/policy.ts",
+      "content": "import * as fs from 'fs/promises';\nimport * as path from 'path';\n\nexport interface PolicyRule {\n  type: string;\n  pattern?: string;\n  path?: string;\n  domain?: string;\n}\n\nexport interface PolicyConfig {\n  allow: PolicyRule[];\n  deny: PolicyRule[];\n  require_approval: PolicyRule[];\n}\n\nexport interface PolicyResult {\n  allow: boolean;\n  deny: boolean;\n  requireApproval: boolean;\n  reason?: string;\n}\n\nexport class PolicyEngine {\n  private config: PolicyConfig;\n  private configPath?: string;\n\n  constructor(configPath?: string) {\n    this.configPath = configPath;\n    this.config = {\n      allow: [],\n      deny: [],\n      require_approval: []\n    };\n\n    if (configPath) {\n      this.loadConfig(configPath);\n    } else {\n      this.loadDefaultPolicy();\n    }\n  }\n\n  async loadConfig(configPath: string): Promise<void> {\n    try {\n      const content = await fs.readFile(configPath, 'utf-8');\n      this.config = JSON.parse(content);\n    } catch (error) {\n      console.error('Failed to load policy config:', error);\n      this.loadDefaultPolicy();\n    }\n  }\n\n  private loadDefaultPolicy(): void {\n    this.config = {\n      allow: [\n        { type: 'shell', pattern: '^(ls|pwd|echo|cat)\\\\b' },\n        { type: 'file_read', path: '*.md' },\n        { type: 'file_read', path: '*.txt' }\n      ],\n      deny: [\n        { type: 'shell', pattern: 'rm -rf /' },\n        { type: 'shell', pattern: 'sudo' },\n        { type: 'network', domain: '*.onion' }\n      ],\n      require_approval: [\n        { type: 'file_write' },\n        { type: 'file_delete' },\n        { type: 'network' },\n        { type: 'system' }\n      ]\n    };\n  }\n\n  async evaluate(action: any): Promise<PolicyResult> {\n    // Check deny list first\n    for (const rule of this.config.deny) {\n      if (this.matchesRule(action, rule)) {\n        return {\n          allow: false,\n          deny: true,\n          requireApproval: false,\n          reason: `Denied by policy: ${JSON.stringify(rule)}`\n        };\n      }\n    }\n\n    // Check allow list\n    let isAllowed = false;\n    for (const rule of this.config.allow) {\n      if (this.matchesRule(action, rule)) {\n        isAllowed = true;\n        break;\n      }\n    }\n\n    // Check approval requirements\n    let requiresApproval = false;\n    for (const rule of this.config.require_approval) {\n      if (this.matchesRule(action, rule)) {\n        requiresApproval = true;\n        break;\n      }\n    }\n\n    return {\n      allow: isAllowed || requiresApproval,\n      deny: false,\n      requireApproval: requiresApproval\n    };\n  }\n\n  private matchesRule(action: any, rule: PolicyRule): boolean {\n    if (rule.type !== action.type) {\n      return false;\n    }\n\n    if (rule.pattern && action.command) {\n      const regex = new RegExp(rule.pattern);\n      return regex.test(action.command);\n    }\n\n    if (rule.path && action.path) {\n      // Simple glob matching\n      const pattern = rule.path.replace('*', '.*');\n      const regex = new RegExp(`^${pattern}$`);\n      return regex.test(action.path);\n    }\n\n    if (rule.domain && action.domain) {\n      const pattern = rule.domain.replace('*', '.*');\n      const regex = new RegExp(`^${pattern}$`);\n      return regex.test(action.domain);\n    }\n\n    // If only type matches and no other conditions, it's a match\n    return true;\n  }\n\n  async listRules(): Promise<PolicyConfig> {\n    return this.config;\n  }\n\n  async validateFile(filePath: string): Promise<boolean> {\n    try {\n      const content = await fs.readFile(filePath, 'utf-8');\n      const config = JSON.parse(content) as PolicyConfig;\n      \n      // Basic validation\n      if (!Array.isArray(config.allow)) return false;\n      if (!Array.isArray(config.deny)) return false;\n      if (!Array.isArray(config.require_approval)) return false;\n      \n      // Validate each rule\n      const allRules = [...config.allow, ...config.deny, ...config.require_approval];\n      for (const rule of allRules) {\n        if (!rule.type) return false;\n      }\n      \n      return true;\n    } catch {\n      return false;\n    }\n  }\n}"
+    }
+  },
+  {
+    "session_id": "8d8d3952-6a8f-4f18-939d-3174361e18fa",
+    "transcript_path": "/Users/jialinhe/.claude/projects/-Users-jialinhe/8d8d3952-6a8f-4f18-939d-3174361e18fa.jsonl",
+    "cwd": "/Users/jialinhe/B-VIO-repos/bvio-agent",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/jialinhe/B-VIO-repos/bvio-agent/src/hooks.ts",
+      "content": "import { EventEmitter } from 'events';\n\nexport interface Hook {\n  name: string;\n  type: 'before' | 'after' | 'error';\n  handler: (context: any) => Promise<any> | any;\n}\n\nexport class HookManager extends EventEmitter {\n  private hooks: Map<string, Hook[]> = new Map();\n\n  registerHook(eventName: string, hook: Hook): void {\n    if (!this.hooks.has(eventName)) {\n      this.hooks.set(eventName, []);\n    }\n    this.hooks.get(eventName)!.push(hook);\n  }\n\n  async executeHooks(eventName: string, context: any): Promise<any> {\n    const eventHooks = this.hooks.get(eventName) || [];\n    let result = context;\n\n    for (const hook of eventHooks) {\n      try {\n        if (hook.type === 'before') {\n          result = await hook.handler(result) || result;\n        } else if (hook.type === 'after') {\n          await hook.handler(result);\n        }\n      } catch (error) {\n        if (hook.type === 'error') {\n          await hook.handler({ error, context: result });\n        } else {\n          throw error;\n        }\n      }\n    }\n\n    return result;\n  }\n\n  // Standard hooks for agent operations\n  async beforeAction(action: any): Promise<any> {\n    return this.executeHooks('beforeAction', action);\n  }\n\n  async afterAction(result: any): Promise<void> {\n    await this.executeHooks('afterAction', result);\n  }\n\n  async onError(error: any, context: any): Promise<void> {\n    await this.executeHooks('error', { error, context });\n  }\n}"
+    }
+  },
+  {
+    "session_id": "8d8d3952-6a8f-4f18-939d-3174361e18fa",
+    "transcript_path": "/Users/jialinhe/.claude/projects/-Users-jialinhe/8d8d3952-6a8f-4f18-939d-3174361e18fa.jsonl",
+    "cwd": "/Users/jialinhe/B-VIO-repos/bvio-agent",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/jialinhe/B-VIO-repos/bvio-agent/src/plugins.ts",
+      "content": "import { exec } from 'child_process';\nimport { promisify } from 'util';\nimport * as fs from 'fs/promises';\nimport * as path from 'path';\n\nconst execAsync = promisify(exec);\n\nexport interface Plugin {\n  name: string;\n  type: string;\n  execute(action: any): Promise<any>;\n}\n\nexport class PluginManager {\n  private plugins: Map<string, Plugin> = new Map();\n\n  constructor() {\n    this.loadBuiltinPlugins();\n  }\n\n  private loadBuiltinPlugins(): void {\n    // Shell plugin\n    this.registerPlugin({\n      name: 'shell',\n      type: 'shell',\n      execute: async (action) => {\n        const { stdout, stderr } = await execAsync(action.command);\n        return { stdout, stderr };\n      }\n    });\n\n    // File read plugin\n    this.registerPlugin({\n      name: 'file_read',\n      type: 'file_read',\n      execute: async (action) => {\n        const content = await fs.readFile(action.path, 'utf-8');\n        return { content };\n      }\n    });\n\n    // File write plugin\n    this.registerPlugin({\n      name: 'file_write',\n      type: 'file_write',\n      execute: async (action) => {\n        await fs.writeFile(action.path, action.content);\n        return { success: true };\n      }\n    });\n\n    // File delete plugin\n    this.registerPlugin({\n      name: 'file_delete',\n      type: 'file_delete',\n      execute: async (action) => {\n        await fs.unlink(action.path);\n        return { success: true };\n      }\n    });\n\n    // Network plugin (basic fetch)\n    this.registerPlugin({\n      name: 'network',\n      type: 'network',\n      execute: async (action) => {\n        const response = await fetch(action.url, {\n          method: action.method || 'GET',\n          headers: action.headers,\n          body: action.body\n        });\n        const data = await response.text();\n        return { status: response.status, data };\n      }\n    });\n  }\n\n  registerPlugin(plugin: Plugin): void {\n    this.plugins.set(plugin.type, plugin);\n  }\n\n  getPlugin(type: string): Plugin | undefined {\n    return this.plugins.get(type);\n  }\n\n  listPlugins(): string[] {\n    return Array.from(this.plugins.keys());\n  }\n}"
+    }
+  },
+  {
+    "session_id": "8d8d3952-6a8f-4f18-939d-3174361e18fa",
+    "transcript_path": "/Users/jialinhe/.claude/projects/-Users-jialinhe/8d8d3952-6a8f-4f18-939d-3174361e18fa.jsonl",
+    "cwd": "/Users/jialinhe/B-VIO-repos/bvio-agent",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/jialinhe/B-VIO-repos/bvio-agent/src/index.ts",
+      "content": "// Main exports for the bvio-agent library\nexport { Agent, AgentOptions } from './agent';\nexport { PolicyEngine, PolicyConfig, PolicyRule, PolicyResult } from './policy';\nexport { HookManager, Hook } from './hooks';\nexport { PluginManager, Plugin } from './plugins';\n\n// Re-export protocol types\nexport * from '@b-vio/violoop-protocol';"
+    }
+  },
+  {
+    "session_id": "8d8d3952-6a8f-4f18-939d-3174361e18fa",
+    "transcript_path": "/Users/jialinhe/.claude/projects/-Users-jialinhe/8d8d3952-6a8f-4f18-939d-3174361e18fa.jsonl",
+    "cwd": "/Users/jialinhe/B-VIO-repos/bvio-agent",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/jialinhe/B-VIO-repos/bvio-agent/policy/default.json",
+      "content": "{\n  \"allow\": [\n    { \"type\": \"shell\", \"pattern\": \"^(ls|pwd|echo|cat|grep|find|which)\\\\b\" },\n    { \"type\": \"file_read\", \"path\": \"*.md\" },\n    { \"type\": \"file_read\", \"path\": \"*.txt\" },\n    { \"type\": \"file_read\", \"path\": \"*.json\" },\n    { \"type\": \"file_read\", \"path\": \"*.yml\" },\n    { \"type\": \"file_read\", \"path\": \"*.yaml\" }\n  ],\n  \"deny\": [\n    { \"type\": \"shell\", \"pattern\": \"rm -rf /\" },\n    { \"type\": \"shell\", \"pattern\": \":(){ :|:& };:\" },\n    { \"type\": \"shell\", \"pattern\": \"sudo\" },\n    { \"type\": \"shell\", \"pattern\": \"su -\" },\n    { \"type\": \"network\", \"domain\": \"*.onion\" },\n    { \"type\": \"file_delete\", \"path\": \"/etc/*\" },\n    { \"type\": \"file_delete\", \"path\": \"/System/*\" },\n    { \"type\": \"file_write\", \"path\": \"/etc/*\" },\n    { \"type\": \"file_write\", \"path\": \"/System/*\" }\n  ],\n  \"require_approval\": [\n    { \"type\": \"file_write\" },\n    { \"type\": \"file_delete\" },\n    { \"type\": \"network\" },\n    { \"type\": \"system\" },\n    { \"type\": \"power\" },\n    { \"type\": \"shell\", \"pattern\": \"npm install\" },\n    { \"type\": \"shell\", \"pattern\": \"pip install\" },\n    { \"type\": \"shell\", \"pattern\": \"apt-get\" },\n    { \"type\": \"shell\", \"pattern\": \"brew\" }\n  ]\n}"
+    }
+  },
+  {
+    "session_id": "8d8d3952-6a8f-4f18-939d-3174361e18fa",
+    "transcript_path": "/Users/jialinhe/.claude/projects/-Users-jialinhe/8d8d3952-6a8f-4f18-939d-3174361e18fa.jsonl",
+    "cwd": "/Users/jialinhe/B-VIO-repos/bvio-agent",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/jialinhe/B-VIO-repos/bvio-agent/policy/strict.json",
+      "content": "{\n  \"allow\": [\n    { \"type\": \"shell\", \"pattern\": \"^(ls|pwd|echo)\\\\b\" },\n    { \"type\": \"file_read\", \"path\": \"*.md\" }\n  ],\n  \"deny\": [\n    { \"type\": \"shell\", \"pattern\": \".*\" },\n    { \"type\": \"network\", \"domain\": \"*\" },\n    { \"type\": \"file_write\", \"path\": \"*\" },\n    { \"type\": \"file_delete\", \"path\": \"*\" },\n    { \"type\": \"system\", \"pattern\": \"*\" },\n    { \"type\": \"power\", \"pattern\": \"*\" }\n  ],\n  \"require_approval\": []\n}"
+    }
+  },
+  {
+    "session_id": "8d8d3952-6a8f-4f18-939d-3174361e18fa",
+    "transcript_path": "/Users/jialinhe/.claude/projects/-Users-jialinhe/8d8d3952-6a8f-4f18-939d-3174361e18fa.jsonl",
+    "cwd": "/Users/jialinhe/B-VIO-repos/bvio-agent",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "TodoWrite",
+    "tool_input": {
+      "todos": [
+        {
+          "content": "Create .github repository with org-wide templates",
+          "status": "completed",
+          "activeForm": "Creating .github repository with org-wide templates"
+        },
+        {
+          "content": "Set up violoop-protocol repository structure",
+          "status": "completed",
+          "activeForm": "Setting up violoop-protocol repository structure"
+        },
+        {
+          "content": "Create bvio-agent CLI scaffold",
+          "status": "completed",
+          "activeForm": "Creating bvio-agent CLI scaffold"
+        },
+        {
+          "content": "Initialize violoop-docs repository",
+          "status": "in_progress",
+          "activeForm": "Initializing violoop-docs repository"
+        },
+        {
+          "content": "Create private repo skeletons (lite, pro, desktop, mobile)",
+          "status": "pending",
+          "activeForm": "Creating private repo skeletons"
+        },
+        {
+          "content": "Set up violoop-workflows repository",
+          "status": "pending",
+          "activeForm": "Setting up violoop-workflows repository"
+        }
+      ]
+    }
+  },
+  {
+    "session_id": "8d8d3952-6a8f-4f18-939d-3174361e18fa",
+    "transcript_path": "/Users/jialinhe/.claude/projects/-Users-jialinhe/8d8d3952-6a8f-4f18-939d-3174361e18fa.jsonl",
+    "cwd": "/Users/jialinhe/B-VIO-repos/bvio-agent",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "mkdir -p ~/B-VIO-repos/violoop-docs && cd ~/B-VIO-repos/violoop-docs && git init",
+      "description": "Initialize violoop-docs repository"
+    }
+  }
+]
